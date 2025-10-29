@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Mantragoola — Contact" description="Bookings, collaborations, and press inquiries for Mantragoola.">
+  <section class="wrap">
+    <header>
+      <p class="eyebrow">Let’s Create</p>
+      <h1>Contact</h1>
+      <p class="lede">
+        For bookings, collaborations, sync licensing, or press, reach out directly. Each message gets a personal reply.
+      </p>
+    </header>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Bookings &amp; Live Shows</h2>
+        <p>Concerts, immersive experiences, galleries, and festivals.</p>
+        <a class="cta" href="mailto:booking@mantragoola.com">booking@mantragoola.com</a>
+      </article>
+
+      <article class="card">
+        <h2>Press &amp; Media</h2>
+        <p>Interviews, press kits, and feature requests.</p>
+        <a class="cta" href="mailto:press@mantragoola.com">press@mantragoola.com</a>
+      </article>
+
+      <article class="card">
+        <h2>Collaboration</h2>
+        <p>Producers, visual artists, and movement directors welcome.</p>
+        <a class="cta" href="mailto:studio@mantragoola.com">studio@mantragoola.com</a>
+      </article>
+    </div>
+
+    <section class="social">
+      <h3>Stay in the loop</h3>
+      <p>Follow the journey across platforms for releases, behind the scenes, and live drops.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/mantragoola/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://soundcloud.com/francesca-valente-257356069" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://open.spotify.com/artist/placeholder" target="_blank" rel="noopener">Spotify</a>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem 6rem;
+    display: grid;
+    gap: 3rem;
+  }
+
+  header {
+    text-align: center;
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .lede {
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: rgba(10, 10, 10, 0.55);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2rem;
+    display: grid;
+    gap: 0.75rem;
+    backdrop-filter: blur(10px);
+    transition: transform 220ms ease, border-color 220ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(249, 145, 87, 0.5);
+  }
+
+  .card h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .card p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+  }
+
+  .cta {
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .cta:hover,
+  .cta:focus {
+    text-decoration: underline;
+  }
+
+  .social {
+    text-align: center;
+    background: rgba(8, 8, 8, 0.5);
+    border-radius: 28px;
+    border: 1px solid rgba(249, 145, 87, 0.25);
+    padding: 2.5rem 2rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .social h3 {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .social p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .links a {
+    color: var(--text);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 100%;
+    height: 2px;
+    background: rgba(249, 145, 87, 0.8);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+
+  .links a:hover::after,
+  .links a:focus::after {
+    transform: scaleX(1);
+  }
+</style>

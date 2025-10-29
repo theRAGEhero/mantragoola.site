@@ -1,0 +1,150 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Open Appliance Lab',
+  description = 'Open-hardware appliances for resilient, circular homes.',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: rgba(5, 18, 16, 0.8);
+        --accent: #6decb9;
+        --accent-strong: #4fd29d;
+        --text: #f5fbf9;
+        --text-muted: rgba(226, 245, 239, 0.8);
+        --max-width: 1024px;
+        --transition: 250ms ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(109, 236, 185, 0.08), transparent 45%),
+          radial-gradient(circle at 80% 10%, rgba(102, 195, 255, 0.1), transparent 55%),
+          #03100d;
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        letter-spacing: 0.01em;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(16px);
+        background: rgba(3, 16, 13, 0.75);
+        border-bottom: 1px solid rgba(109, 236, 185, 0.08);
+        z-index: 10;
+      }
+
+      nav {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      nav a {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color var(--transition), opacity var(--transition);
+      }
+
+      nav a:hover,
+      nav a:focus {
+        color: var(--accent);
+        opacity: 1;
+      }
+
+      nav a.logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        text-transform: none;
+        letter-spacing: 0.08em;
+        display: flex;
+        gap: 0.3rem;
+        align-items: center;
+      }
+
+      nav .links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      footer {
+        padding: 2rem 1.5rem 3rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-top: 1px solid rgba(109, 236, 185, 0.08);
+        background: rgba(3, 16, 13, 0.65);
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        nav .links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/">Open Appliance Lab</a>
+        <div class="links">
+          <a href="/mission">Mission</a>
+          <a href="/blueprints">Blueprints</a>
+          <a href="/collaborate">Collaborate</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>© {new Date().getFullYear()} Open Appliance Lab. Open hardware, open futures.</footer>
+  </body>
+</html>

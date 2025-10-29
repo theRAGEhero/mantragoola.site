@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const shows = [
+  {
+    headline: '30 Ottobre',
+    subline: 'Seven Club',
+    note: null,
+  },
+  {
+    headline: '1 Novembre',
+    subline: 'Laurea di Tai Paz',
+    note: null,
+  },
+  {
+    headline: '13 Novembre',
+    subline: 'Ravenna · Bronson',
+    note: null,
+  },
+  {
+    headline: '22 Novembre',
+    subline: 'Ferrara',
+    note: null,
+  },
+  {
+    headline: '30 Novembre',
+    subline: 'Nassau',
+    note: null,
+  },
+  {
+    headline: '6 Dicembre',
+    subline: "Camere d'Aria",
+    note: null,
+  },
+];
+---
+
+<BaseLayout title="Mantragoola — Live Dates" description="Catch Mantragoola live. Intimate listening sessions, club nights, and festival appearances.">
+  <section class="wrap">
+    <header>
+      <p class="eyebrow">On Stage</p>
+      <h1>Upcoming Dates</h1>
+      <p class="lede">Curated spaces for immersion. Limited-capacity shows keep the energy close and the sound enveloping.</p>
+    </header>
+
+    <ul class="schedule">
+      {shows.map((show) => (
+        <li>
+          <div class="date-block">
+            <span class="headline">{show.headline}</span>
+            <span class="subline">{show.subline}</span>
+            {show.note && <p class="note">{show.note}</p>}
+          </div>
+          <a class="cta" href="mailto:booking@mantragoola.com?subject=RSVP%20{encodeURIComponent(show.subline)}">
+            Request Access
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <aside class="cta-footer">
+      <h3>Want Mantragoola in your city?</h3>
+      <p>Custom sets for galleries, clubs, and festivals. Let’s craft an experience together.</p>
+      <a class="cta" href="mailto:booking@mantragoola.com?subject=Host%20Mantragoola">Start the conversation</a>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem 6rem;
+    display: grid;
+    gap: 3rem;
+  }
+
+  header {
+    display: grid;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .lede {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .schedule {
+    list-style: none;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .schedule li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+    background: rgba(10, 10, 10, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    backdrop-filter: blur(8px);
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+
+  .schedule li:hover,
+  .schedule li:focus-within {
+    transform: translateY(-3px);
+    border-color: rgba(249, 145, 87, 0.6);
+  }
+
+  .date-block {
+    display: grid;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .subline {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.9rem;
+  }
+
+  .note {
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .cta {
+    white-space: nowrap;
+    padding: 0.65rem 1.6rem;
+    background: rgba(249, 145, 87, 0.15);
+    border: 1px solid rgba(249, 145, 87, 0.55);
+    color: var(--text);
+    border-radius: 999px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .cta:hover,
+  .cta:focus {
+    background: var(--accent);
+    color: #2e1100;
+    transform: translateY(-2px);
+  }
+
+  .cta-footer {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(249, 145, 87, 0.15), rgba(249, 145, 87, 0.04));
+    border-radius: 28px;
+    padding: 2.2rem 2rem;
+    border: 1px solid rgba(249, 145, 87, 0.3);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cta-footer h3 {
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cta-footer p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+  }
+
+  .cta-footer .cta {
+    justify-self: center;
+  }
+
+  @media (max-width: 640px) {
+    .schedule li {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.25rem;
+    }
+
+    .cta {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

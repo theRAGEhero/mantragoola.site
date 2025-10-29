@@ -1,0 +1,423 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const milestones = [
+  {
+    title: 'Roots in Resonance',
+    body:
+      'Raised between coastal tides and city pulses, Mantragoola tuned into the rhythmic interplay of nature and nightlife. Early collaborations with jazz collectives and underground producers formed a sound that slips between genres with ease.',
+  },
+  {
+    title: 'Voice of the Night',
+    body:
+      'The project grew out of late-night improv sessions—looped vocals laid over modular synth waves and polyrhythmic percussion. Each performance is treated as a ritual, inviting the audience into a shared, cinematic dream-state.',
+  },
+  {
+    title: 'Community in Motion',
+    body:
+      'From galleries to dancefloors, Mantragoola curates spaces where bodies move freely and stories are shared. Collaborations span choreographers, visual artists, and storytellers who expand the experience beyond the stage.',
+  },
+];
+
+const gallery = [
+  { src: '/story/gi4a8507.jpg', alt: 'Mantragoola performing bathed in amber light.' },
+  { src: '/story/gi4a8522-edit.jpg', alt: 'Portrait of Mantragoola against a nocturnal skyline.' },
+  { src: '/story/gi4a8613.jpg', alt: 'Mantragoola singing into a vintage microphone with neon haze.' },
+  { src: '/story/gi4a8613-2.jpg', alt: 'Side profile of Mantragoola immersed in vocals on stage.' },
+  { src: '/story/gi4a8651.jpg', alt: 'Sound alchemist surrounded by synth cables and pedals.' },
+  { src: '/story/gi4a8933.jpg', alt: 'Mantragoola reaching toward the crowd under amber lighting.' },
+  { src: '/story/gi4a8939.jpg', alt: 'Audience immersed in a Mantragoola live experience.' },
+  { src: '/story/gi4a8957.jpg', alt: 'Mantragoola surrounded by synths and microphones.' },
+  { src: '/story/gi4a8959.jpg', alt: 'Blue and magenta strobes framing Mantragoola mid-song.' },
+  { src: '/story/gi4a8964.jpg', alt: 'Backstage moment adjusting gear before the show.' },
+  { src: '/story/gi4a8978.jpg', alt: 'Close-up capturing the intensity of the performance.' },
+];
+---
+
+<BaseLayout title="Mantragoola — Story" description="Discover the story behind Mantragoola: influences, evolution, and the vision that drives each performance.">
+  <article class="story">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">Story</p>
+        <h1>Turbulenze notturne, armonie prime.</h1>
+        <p class="lede">
+          Mantragoola is sonic alchemy for twilight hours—where vocals become mantras, bass lines become tides, and each show is a somatic voyage.
+          From whispered crescendos to explosive crescendos, every piece is crafted to hold space for catharsis.
+        </p>
+        <p>
+          The project blends classical vocal training with club energy, weaving electronica, soul, and cinematic textures.
+          Narrative-driven performances blur the line between concert and installation, pulling the audience into a shared, sensory ritual.
+        </p>
+      </div>
+      <figure class="intro-figure">
+        <img src="/story/gi4a8939.jpg" alt="Immersive Mantragoola live show with rich lighting." />
+      </figure>
+    </section>
+
+    <section class="milestones">
+      {milestones.map((milestone) => (
+        <article>
+          <h2>{milestone.title}</h2>
+          <p>{milestone.body}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="gallery">
+      {gallery.map((item) => (
+        <figure>
+          <button
+            type="button"
+            class="gallery-item"
+            data-src={item.src}
+            data-alt={item.alt}
+            aria-label={`Zoom photo: ${item.alt}`}
+          >
+            <img src={item.src} alt={item.alt} loading="lazy" />
+          </button>
+        </figure>
+      ))}
+    </section>
+
+    <section class="cta">
+      <div>
+        <h3>Bring the ritual to your space</h3>
+        <p>Immersive shows for clubs, galleries, and festivals. Curate a night of sonic storytelling tailored to your audience.</p>
+      </div>
+      <a class="cta-btn" href="mailto:booking@mantragoola.com?subject=Mantragoola%20Story%20Booking">
+        Start a Conversation
+      </a>
+    </section>
+  </article>
+
+  <div class="lightbox" hidden aria-hidden="true" tabindex="-1">
+    <div class="lightbox-backdrop" data-close></div>
+    <figure class="lightbox-content">
+      <button class="lightbox-close" type="button" aria-label="Close photo" data-close>&times;</button>
+      <img class="lightbox-image" src="" alt="" />
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+</BaseLayout>
+
+<style>
+  .story {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem 6rem;
+    display: grid;
+    gap: 4rem;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .intro-copy {
+    grid-column: span 6;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .intro .eyebrow {
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    letter-spacing: 0.06em;
+  }
+
+  .intro .lede {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(245, 245, 243, 0.82);
+  }
+
+  .intro p {
+    line-height: 1.8;
+    color: rgba(245, 245, 243, 0.78);
+  }
+
+  .intro-figure {
+    grid-column: span 6;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(249, 145, 87, 0.25);
+    box-shadow: 0 30px 80px -40px rgba(249, 145, 87, 0.35);
+  }
+
+  .intro-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .milestones {
+    display: grid;
+    gap: 2rem;
+    background: rgba(10, 10, 10, 0.55);
+    padding: clamp(2rem, 4vw, 3rem);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  .milestones article {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .milestones h2 {
+    font-size: 1.3rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .milestones p {
+    color: rgba(245, 245, 243, 0.75);
+    line-height: 1.8;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .gallery figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery-item {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+
+  .gallery-item:focus-visible {
+    outline: 2px solid rgba(249, 145, 87, 0.6);
+    outline-offset: 4px;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+  }
+
+  .gallery figure:hover img,
+  .gallery figure:focus-within img {
+    transform: scale(1.05);
+  }
+
+  :global(body.lightbox-open) {
+    overflow: hidden;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-content {
+    position: relative;
+    max-width: min(90vw, 1200px);
+    max-height: min(90vh, 820px);
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(12, 12, 12, 0.92);
+    border-radius: 28px;
+    border: 1px solid rgba(249, 145, 87, 0.35);
+    box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.8);
+  }
+
+  .lightbox-image {
+    width: min(80vw, 1000px);
+    max-height: min(70vh, 720px);
+    object-fit: contain;
+    border-radius: 18px;
+  }
+
+  .lightbox-caption {
+    text-align: center;
+    color: rgba(245, 245, 243, 0.78);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: none;
+    background: rgba(8, 8, 8, 0.65);
+    color: rgba(255, 255, 255, 0.85);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-close:focus-visible {
+    transform: translateY(-2px);
+    background: var(--accent);
+    color: #2e1100;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(249, 145, 87, 0.18), rgba(249, 145, 87, 0.05));
+    border-radius: 28px;
+    border: 1px solid rgba(249, 145, 87, 0.38);
+    padding: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cta h3 {
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cta p {
+    color: rgba(245, 245, 243, 0.75);
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  .cta-btn {
+    padding: 0.9rem 2.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #2e1100;
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+    box-shadow: 0 20px 45px -20px rgba(249, 145, 87, 0.7);
+  }
+
+  .cta-btn:hover,
+  .cta-btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 55px -20px rgba(249, 145, 87, 0.85);
+  }
+
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+
+    .intro-copy {
+      grid-column: span 1;
+    }
+
+    .intro-figure {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const galleryButtons = Array.from(document.querySelectorAll('.gallery-item'));
+    const lightbox = document.querySelector('.lightbox');
+    if (!galleryButtons.length || !lightbox) return;
+
+    const lightboxImage = lightbox.querySelector('.lightbox-image');
+    const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+    const closeSelectors = '[data-close]';
+    let lastFocusedElement = null;
+
+    const closeLightbox = () => {
+      if (!lightboxImage || !lightboxCaption) return;
+      lightboxImage.removeAttribute('src');
+      lightboxImage.alt = '';
+      lightboxCaption.textContent = '';
+      lightbox.setAttribute('hidden', '');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+      }
+    };
+
+    const openLightbox = (src, alt, trigger) => {
+      if (!lightboxImage || !lightboxCaption) return;
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightboxCaption.textContent = alt;
+      lastFocusedElement = trigger;
+      lightbox.removeAttribute('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      lightbox.focus();
+    };
+
+    galleryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        openLightbox(button.dataset.src || '', button.dataset.alt || '', button);
+      });
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target === lightbox || (target && target.closest(closeSelectors))) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.hasAttribute('hidden')) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>
