@@ -5,8 +5,8 @@ export interface Props {
 }
 
 const {
-  title = 'Open Appliance Lab',
-  description = 'Open-hardware appliances for resilient, circular homes.',
+  title = 'Mantragoola',
+  description = 'Immersive vocals, cinematic textures, and live experiences crafted by Mantragoola.',
 } = Astro.props;
 ---
 
@@ -134,17 +134,17 @@ const {
   <body>
     <header>
       <nav>
-        <a class="logo" href="/">Open Appliance Lab</a>
+        <a class="logo" href="/">Mantragoola</a>
         <div class="links">
-          <a href="/mission">Mission</a>
-          <a href="/blueprints">Blueprints</a>
-          <a href="/collaborate">Collaborate</a>
+          <a href="/story">Story</a>
+          <a href="/dates">Dates</a>
+          <a href="/contact">Contact</a>
         </div>
       </nav>
     </header>
     <main>
       <slot />
     </main>
-    <footer>© {new Date().getFullYear()} Open Appliance Lab. Open hardware, open futures.</footer>
+    <footer>© {new Date().getFullYear()} Mantragoola. Sonic alchemy in motion.</footer>
   </body>
 </html>
